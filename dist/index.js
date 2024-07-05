@@ -56956,6 +56956,7 @@ function slug(name, options) {
 
 const MAX_REPORT_LENGTH = 65535;
 const MAX_ACTIONS_SUMMARY_LENGTH = 1048576;
+const REPORT_ANCHOR = 'user-content-test-report';
 const DEFAULT_OPTIONS = {
     listSuites: 'all',
     listTests: 'all',
@@ -57045,7 +57046,7 @@ function getReportBadge(results, options) {
     const passed = results.reduce((sum, tr) => sum + tr.passed, 0);
     const skipped = results.reduce((sum, tr) => sum + tr.skipped, 0);
     const failed = results.reduce((sum, tr) => sum + tr.failed, 0);
-    return getBadge(passed, failed, skipped, options);
+    return markdown_utils_link(getBadge(passed, failed, skipped, options), `#${REPORT_ANCHOR}`);
 }
 function getBadge(passed, failed, skipped, options) {
     const text = [];
@@ -57081,6 +57082,7 @@ function getTestRunsReport(testRuns, options) {
         sections.push(`<details><summary>Expand for details</summary>`);
         sections.push(` `);
     }
+    sections.push(`# <a name="${REPORT_ANCHOR}"></a> Tests report`);
     // Filter test runs based on list-files option
     const filteredTestRuns = options.listFiles === 'failed'
         ? testRuns.filter(tr => tr.result === 'failed')

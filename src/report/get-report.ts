@@ -7,6 +7,7 @@ import {slug} from '../utils/slugger.js'
 
 const MAX_REPORT_LENGTH = 65535
 const MAX_ACTIONS_SUMMARY_LENGTH = 1048576
+const REPORT_ANCHOR = 'user-content-test-report'
 
 export interface ReportOptions {
   listSuites: 'all' | 'failed' | 'none'
@@ -134,7 +135,7 @@ function getReportBadge(results: TestRunResult[], options: ReportOptions): strin
   const passed = results.reduce((sum, tr) => sum + tr.passed, 0)
   const skipped = results.reduce((sum, tr) => sum + tr.skipped, 0)
   const failed = results.reduce((sum, tr) => sum + tr.failed, 0)
-  return getBadge(passed, failed, skipped, options)
+  return link(getBadge(passed, failed, skipped, options), `#${REPORT_ANCHOR}`)
 }
 
 export function getBadge(passed: number, failed: number, skipped: number, options: ReportOptions): string {
@@ -174,6 +175,8 @@ function getTestRunsReport(testRuns: TestRunResult[], options: ReportOptions): s
     sections.push(`<details><summary>Expand for details</summary>`)
     sections.push(` `)
   }
+
+  sections.push(`# <a name="${REPORT_ANCHOR}"></a> Tests report`)
 
   // Filter test runs based on list-files option
   const filteredTestRuns =
